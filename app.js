@@ -3,15 +3,9 @@ const input = document.querySelector('#taskInput');
 const list = document.querySelector('#taskList');
 const status = document.querySelector('#status');
 const storageKey = 'atf-warmup-pilot-05-items';
-function restore() {
-  try { const saved = JSON.parse(localStorage.getItem(storageKey) || '[]'); return Array.isArray(saved) ? saved : []; }
-  catch { return []; }
-}
+function restore() { return JSON.parse(localStorage.getItem(storageKey) || "[]"); }
 let tasks = restore();
-function persist() {
-  try { localStorage.setItem(storageKey, JSON.stringify(tasks)); }
-  catch { status.textContent = 'Tasks are available for this session only.'; }
-}
+function persist() { localStorage.setItem(storageKey, JSON.stringify(tasks)); }
 
 function render() {
   list.replaceChildren();
